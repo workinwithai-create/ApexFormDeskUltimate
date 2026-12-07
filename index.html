@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ApexFormDeskUltimate</title>
+<style>
+body { font-family: system-ui, sans-serif; background: #111; color: #eee; margin: 0; padding: 16px; }
+#tap { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; z-index: 10; cursor: pointer; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0; align-items: center; }
+label { font-size: 0.85rem; }
+input, select, button { background: #222; color: #eee; border: 1px solid #444; padding: 4px 8px; border-radius: 4px; }
+button:disabled { opacity: 0.5; }
+#progress { height: 6px; background: #333; margin: 8px 0; }
+#progressBar { height: 100%; background: #4af; width: 0; }
+#playheadWrap { position: relative; height: 20px; background: #222; margin: 8px 0; }
+#playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: #f44; left: 0; }
+.section { padding: 2px 6px; background: #333; border-radius: 3px; }
+#keyboard { display: flex; height: 80px; margin: 12px 0; }
+.key { flex: 1; background: #fff; border: 1px solid #000; position: relative; }
+.key.black { background: #000; margin: 0 -8px; z-index: 1; height: 50px; }
+</style>
+</head>
+<body>
+<div id="tap">Tap to start audio</div>
+<h1>ApexFormDeskUltimate</h1>
+<div class="row">
+  <label>BPM <input id="bpm" type="number" min="60" max="180" value="92"></label>
+  <label>Key offset <input id="key" type="number" min="-12" max="12" value="0"></label>
+  <label>Chords <input id="chords" value="Am F C G" style="width:160px"></label>
+  <label>Bars <input id="bars" type="number" min="4" max="64" value="16"></label>
+  <label>Form <select id="form"><option>standard</option><option>versechorus</option><option>crashbuild</option><option>loop</option></select></label>
+</div>
+<div class="row">
+  <label>Humanize ms <input id="humanize" type="range" min="0" max="20" value="8"> <span id="humanizeVal">8</span></label>
+  <label><input type="checkbox" id="muteChords"> Mute chords</label>
+  <label><input type="checkbox" id="muteMelody"> Mute melody</label>
+  <label><input type="checkbox" id="muteBass"> Mute bass</label>
+  <label><input type="checkbox" id="muteDrums"> Mute drums</label>
+</div>
+<div class="row">
+  Vols: Chords <input id="volChords" type="range" min="0" max="100" value="50">
+  Melody <input id="volMelody" type="range" min="0" max="100" value="70">
+  Bass <input id="volBass" type="range" min="0" max="100" value="65">
+  Drums <input id="volDrums" type="range" min="0" max="100" value="60">
+</div>
+<div class="row">
+  <button id="play" disabled>Play</button>
+  <button id="stop" disabled>Stop</button>
+  <button id="export">Export WAV</button>
+  <button id="exportTail">Export with tail</button>
+  <button id="exportMidi">Export MIDI</button>
+  <button id="exportStems">Export stems</button>
+</div>
+<div id="progress"><div id="progressBar"></div></div>
+<div id="status">Loading…</div>
+<div id="sectionLabel" class="section">Section: —</div>
+<div id="currentChord">Chord: —</div>
+<div id="playheadWrap"><div id="playhead"></div></div>
+<div id="midiStatus">MIDI: …</div>
+<div id="keyboard"></div>
+<script src="app.js"></script>
+</body>
+</html>
